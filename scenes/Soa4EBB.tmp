@@ -1,0 +1,48 @@
+[gd_scene load_steps=6 format=3 uid="uid://cxxwd3voum6rb"]
+
+[ext_resource type="Script" path="res://scripts/soap.gd" id="1_7gve1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mof1c"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7gve1"]
+size = Vector2(10, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pxqy2"]
+size = Vector2(10, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lqj4v"]
+size = Vector2(10, 1)
+
+[node name="CharacterBody2D" type="CharacterBody2D"]
+script = ExtResource("1_7gve1")
+moveSpeed = null
+gravity = null
+jump_force = null
+
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_right = 21.0
+offset_bottom = 21.0
+color = Color(0, 1, 0, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(11, 11)
+shape = SubResource("RectangleShape2D_mof1c")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(18, 23)
+zoom = Vector2(2, 2)
+
+[node name="GroundedArea" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GroundedArea"]
+shape = SubResource("RectangleShape2D_7gve1")
+
+[node name="BounceArea" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BounceArea"]
+shape = SubResource("RectangleShape2D_pxqy2")
+
+[node name="HeadBounceArea" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HeadBounceArea"]
+shape = SubResource("RectangleShape2D_lqj4v")
